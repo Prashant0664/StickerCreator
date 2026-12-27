@@ -1,0 +1,88 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="actionBarTheme">@style/MyApp.ActionBarTheme</item>
+        <item name="alertDialogTheme">@style/AppTheme.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/AppTheme.AlertDialog</item>
+    </style>
+
+    <!--
+        Used by activities that provide their own Toolbar (set via
+        setSupportActionBar) instead of the framework-provided ActionBar.
+        A manually-added Toolbar can be made inset-aware (see
+        activity_sticker_pack_details.xml's AppBarLayout), whereas the
+        default ActionBar lives directly in the window decor and is not
+        inset-aware under edge-to-edge (Android 15 / targetSdk 35), which
+        causes it to overlap the content below it.
+    -->
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!--
+        AppTheme sets colorPrimary to transparent (used for the toolbar).
+        AlertDialog's default/positive/negative buttons use colorPrimary for
+        their text color, which left every dialog's buttons (Cancel, Delete,
+        OK, etc.) invisible against the dialog's white background. This
+        theme overlay gives dialogs their own, visible colorPrimary instead.
+    -->
+    <style name="AppTheme.AlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">@color/colorAccent</item>
+        <item name="android:textColorPrimary">@android:color/black</item>
+    </style>
+
+    <style name="MyApp.ActionBarTheme" parent="@style/ThemeOverlay.MaterialComponents.ActionBar">
+        <item name="colorControlNormal">@color/actionBarArrowColor</item>
+    </style>
+
+    <style name="StickerPreviewButtonText" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!--
+        Plain action buttons (Add Sticker, Delete Pack, Create Sticker Pack,
+        etc.) across the app. AppTheme sets colorPrimary to transparent (used
+        for the toolbar), which would otherwise leave MaterialComponents'
+        default filled Button with a transparent background and white text -
+        i.e. invisible on a white screen. This style gives standalone buttons
+        an explicit, visible background and readable text color instead of
+        relying on the theme's colorPrimary.
+    -->
+    <style name="AppButton" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/colorAccent</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="sticker_packs_list_item_author_style">
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:lines">1</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="InfoButtonStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">31dp</item>
+        <item name="android:paddingStart" tools:targetApi="jelly_bean_mr1">24dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:drawablePadding">32dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+    </style>
+
+</resources>
